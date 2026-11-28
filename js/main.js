@@ -49,7 +49,8 @@ const subtitleLocales = {
 	Chinese: 'zh-Hans',
 	TraditionalChinese: 'zh-Hant',
 	Japanese: 'ja',
-	Korean: 'ko'
+	Korean: 'ko',
+	Thai: 'th'
 };
 let isVoicelinePlaying = false;
 
@@ -67,21 +68,22 @@ const AUDIO_DETAIL = [
                 "向こうは序盤から全力で来るだろうから。"
             ],
             English: [
-                "Let's go with this strategy first.",
-                "Since they'll probably come at us with everything they've got right from the start."
+                "We will proceed with this plan first.",
+                "I expect they intend to begin with their full force."
             ],
             Chinese: [
                 "一开始就先用这个作战计划吧。",
                 "因为对方大概从开局就会全力以赴攻过来呢。"
             ],
             TraditionalChinese: [
-                "一開始就先用這個作戰計劃吧。",
-                "因為對方大概從開局就會全力以赴攻過來呢。"
+                "一開始就先用這個作戰吧。",
+                "我想對方一開場就會全力進攻。"
             ],
             Korean: [
-                "먼저 이 전략을 생각해 봅시다.",
-                "왜냐하면 그들은 아마도 처음부터 그들이 가진 모든 것을 가지고 우리를 공격할 것이기 때문입니다."
-            ]
+                "처음에는 이 작전으로 가자.",
+                "상대는 초반부터 전력을 다할 테니까."
+            ],
+            Thai: ["ช่วงแรกเราใช้กลยุทธ์นี้แล้วกัน","ทีมตรงข้ามน่าจะใส่สุดพลัง กันตั้งแต่ช่วงแรกเลย"]
         }
     },
     {
@@ -92,9 +94,9 @@ const AUDIO_DETAIL = [
                 "一体何を見て……。"
             ],
             English: [
-                "...Sensei? Are you paying attention to my signs?",
-                "Looking away right from the beginning... that's not like you.",
-                "What on earth are you looking at...?"
+                "...Sensei? Are you not paying attention to my signals?",
+                "It's unlike you to get distracted so easily.",
+                "What is it that caught your eye...?"
             ],
             Chinese: [
                 "……老师？你有好好看着我的暗号吗？",
@@ -102,15 +104,16 @@ const AUDIO_DETAIL = [
                 "你到底在看哪里啊……。"
             ],
             TraditionalChinese: [
-                "……老師？你有好好看著我的暗號嗎？",
-                "一上來就心不在焉的，可不像你的作風呢。",
-                "你到底在看哪裡啊……。"
+                "……老師？我的暗號，你有看清楚嗎？",
+                "一開始就東張西望，真不像你呢。",
+                "你究竟在看什麼……"
             ],
             Korean: [
-                "선생님, 내 표지판에 주의를 기울이고 있니?",
-                "처음부터 멀리 바라보면... 그건 당신과 다르죠.",
-                "도대체 뭘 보고 있어?"
-            ]
+                "……선생님? 내 신호, 잘 보고 있어?",
+                "시작부터 한눈을 팔다니, 선생님답지 않네.",
+                "대체 뭘 보고 있었던……."
+            ],
+            Thai: ["คุณครู...? ตั้งใจมองสัญญาณจากฉัน อยู่หรือเปล่า?","วอกแวกตั้งแต่เริ่มเลยนะ ไม่สมกับเป็นคุณครูเลย","มัวแต่ไปมองอะไรอยู่น่ะ..."]
         }
     },
     {
@@ -120,21 +123,22 @@ const AUDIO_DETAIL = [
                 "逆に集中できないよね。私が……ミステリアスな美少女だから。"
             ],
             English: [
-                "Ah... I see. My apologies. ",
-                "It must actually be hard for you to concentrate.After all... I am a mysterious, beautiful girl."
+                "Ah... I see. ...I apologize.",
+                "I see how that would mar your focus. It is all because... I am a mysterious beauty."
             ],
             Chinese: [
                 "啊……这样呀。",
                 "对不起，反而让你没法集中注意力了呢。毕竟……我是一个神秘的美少女呢。"
             ],
             TraditionalChinese: [
-                "啊……這樣呀。",
-                "對不起，反而讓你沒法集中注意力了呢。畢竟……我是一個神秘的美少女呢。"
+                "啊……原來如此。對不起。",
+                "這樣反而沒辦法集中精神吧。畢竟我……是個充滿神祕感的美少女。"
             ],
             Korean: [
-                "아, 이해해, 미안해.",
-                "집중하는게 정말 힘들게 느껴질 거야 결국 난 신비롭고 아름다운 여자야"
-            ]
+                "아……. 그렇구나. 미안해.",
+                "반대로 집중이 안 되겠네. 내가…… 미스테리어스한 미소녀이니까."
+            ],
+            Thai: ["อ่า... อย่างนี้เองสินะ ขอโทษที","คงจะตั้งสมาธิไม่ได้สินะ ก็ฉันเป็น... สาวสวยที่น่าค้นหานี่เนอะ"]
         }
     },
     {
@@ -144,21 +148,22 @@ const AUDIO_DETAIL = [
                 "今からでも、やり方を変えたほうがいいかな？"
             ],
             English: [
-                "This is how you give signs in beach volleyball, but...",
-                "Should we change the way we do it, even if it's from now on?"
+                "These are standard signs in beach volleyball...",
+                "Would it be wise to attempt a different approach?"
             ],
             Chinese: [
                 "沙滩排球通常都是像这样打暗号的……。",
                 "要不从现在开始，换一种别的方式会比较好吗？"
             ],
             TraditionalChinese: [
-                "沙灘排球通常都是像這樣打暗號的……。",
-                "要不從現在開始，換一種別的方式會比較好嗎？"
+                "雖然沙灘排球是這樣打暗號的……",
+                "不過從現在開始，改變方式會比較好嗎？"
             ],
             Korean: [
-                "해변 볼리볼에서 이렇게 표지판을 내지만...",
-                "지금부터는 우리가 하는 방식을 바꿔야 할까요?"
-            ]
+                "비치발리볼은 보통 이렇게 사인을 보내는데…….",
+                "지금이라도 방식을 바꾸는 게 좋을까?"
+            ],
+            Thai: ["ปกติวอลเลย์บอลชายหาด จะส่งสัญญาณกันแบบนี้...","หรือว่าตอนนี้ ควรเปลี่ยนวิธีการดู?"]
         }
     },
     {
@@ -167,17 +172,18 @@ const AUDIO_DETAIL = [
                 "……ダメか、流石に遅いよね。"
             ],
             English: [
-                "...No good, huh? It really is too late to change now."
+                "...No. The hour is upon us."
             ],
             Chinese: [
                 "……不行吗，到了这一步果然已经太迟了呢。"
             ],
             TraditionalChinese: [
-                "……不行嗎，到了這一步果然已經太遲了呢。"
+                "……不行，果然還是太遲了呢。"
             ],
             Korean: [
-                "이제 변하기엔 너무 늦었어"
-            ]
+                "……아니야. 지금 바꾸기엔 늦어."
+            ],
+            Thai: ["ไม่สิ... จะเปลี่ยนตอนนี้ก็ไม่ทันแล้ว"]
         }
     },
     {
@@ -187,21 +193,22 @@ const AUDIO_DETAIL = [
                 "私たちなら……大丈夫。"
             ],
             English: [
-                "Let's just keep going as we are, Sensei.",
-                "If it's the two of us... we'll be fine."
+                "We must persevere, Sensei.",
+                "If it is us two... It will be okay."
             ],
             Chinese: [
                 "那就这样继续保持吧，老师。",
                 "如果是我们两个的话……一定没问题的。"
             ],
             TraditionalChinese: [
-                "那就這樣繼續保持吧，老師。",
-                "如果是我們兩個的話……一定沒問題的。"
+                "就這樣上吧，老師。",
+                "如果是我們的話……一定沒問題的。"
             ],
             Korean: [
-                "지금처럼 계속해 보죠.",
-                "우리 둘만 있으면 괜찮을 거야"
-            ]
+                "이대로 가는 거야, 선생님.",
+                "우리라면…… 괜찮아."
+            ],
+            Thai: ["ทำแบบนี้ต่อไปเรื่อยๆ เลย คุณครู","พวกเรา... ไหวอยู่แล้ว"]
         }
     }
 ];
@@ -326,7 +333,7 @@ function playVoiceline() {
 			track.play().catch(finish);
 
 			if (dialogBox) {
-				textbox.textContent = dialog[window.selectedLanguage][index];
+				textbox.textContent = getSubtitleText(dialog, window.selectedLanguage, index);
 				textbox.style.opacity = 1;
 			}
 		},
@@ -502,6 +509,16 @@ function setMouse(event) {
 	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
 }
 
+function getSubtitleText(dialog, language, index) {
+	let text = dialog?.[language]?.[index];
+	if (text == null && language === 'Thai') {
+		language = 'English';
+		text = dialog?.[language]?.[index];
+	}
+	textbox.lang = subtitleLocales[language];
+	return text ?? "";
+}
+
 function updateSubtitleLanguage() {
 	let language = subtitleLanguagePreference;
 	if (language === 'auto') {
@@ -515,6 +532,8 @@ function updateSubtitleLanguage() {
 			language = 'Japanese';
 		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
 			language = 'Korean';
+		} else if (primary === 'th' || primary === 'thai') {
+			language = 'Thai';
 		} else {
 			language = 'English';
 		}
@@ -524,7 +543,7 @@ function updateSubtitleLanguage() {
 	window.selectedLanguage = language;
 	textbox.lang = subtitleLocales[language];
 	const clip = currentTracks.at(-1);
-	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
+	if (dialogBox && clip) textbox.textContent = getSubtitleText(clip.dialog, language, clip.index);
 }
 
 function init() {
