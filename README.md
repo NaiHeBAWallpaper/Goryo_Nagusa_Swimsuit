@@ -1,3 +1,5 @@
+![Goryō Nagusa (Swimsuit) wallpaper preview](assets/loading.jpg)
+
 # Goryō Nagusa (Swimsuit)
 
 A Blue Archive web wallpaper for Wallpaper Engine.
